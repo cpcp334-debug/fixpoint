@@ -11,6 +11,9 @@ Materials supplied by the client or main contractor:
 Materials to include in the quotation:
 Installation, testing and handover responsibilities:
 Access restrictions, working hours and areas ready for work:
+Areas remaining occupied and equipment or circuits to retain:
+Permitted work windows and operational restrictions:
+Party coordinating any required shutdown arrangements:
 Target start, handover and quotation deadline:
 Exclusions, provisional quantities or decisions still needed:
 
