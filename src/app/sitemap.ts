@@ -323,20 +323,29 @@ async function buildShardEntries(site: string, shard: number): Promise<MetadataR
     entries.push(...(await pairEntriesForShard(site, shard)));
   }
 
-  if (entries.length > MAX_URLS_PER_SHARD) {
+  // Different catalog records can resolve to the same public locale URL.
+  // Keep the first entry and its metadata; never rewrite or merge destinations.
+  const seen = new Set<string>();
+  const uniqueEntries = entries.filter(entry => {
+    if (seen.has(entry.url)) return false;
+    seen.add(entry.url);
+    return true;
+  });
+
+  if (uniqueEntries.length > MAX_URLS_PER_SHARD) {
     console.error(
-      `[sitemap] shard ${shard} truncated from ${entries.length} to ${MAX_URLS_PER_SHARD} (Google 50k cap)`,
+      `[sitemap] shard ${shard} truncated from ${uniqueEntries.length} to ${MAX_URLS_PER_SHARD} (Google 50k cap)`,
     );
-    return entries.slice(0, MAX_URLS_PER_SHARD);
+    return uniqueEntries.slice(0, MAX_URLS_PER_SHARD);
   }
 
-  return entries;
+  return uniqueEntries;
 }
 
 /** Cache built shards so concurrent Googlebot fetches do not re-scan the DB 64×. */
 const getCachedShardEntries = unstable_cache(
   async (site: string, shard: number) => buildShardEntries(site, shard),
-  ["sitemap-shard-v4-blog-locales"],
+  ["sitemap-shard-v5-unique-urls"],
   { revalidate: 3600 },
 );
 
