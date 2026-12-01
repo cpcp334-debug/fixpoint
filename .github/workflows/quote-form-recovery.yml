@@ -67,7 +67,7 @@ jobs:
         run: node scripts/test-lead-form-browser.mjs
       - name: Verify catalogue, navigation, metadata and enquiry regressions
         run: |
-          for test in scripts/test-*-card-identities.mjs scripts/test-category-pagination.mjs scripts/test-locale-directory-query.mjs scripts/test-diy-related-service-card.mjs scripts/test-diy-guide-metadata-alternates.mjs scripts/test-diy-category-metadata-alternates.mjs scripts/test-contact-service-search.mjs scripts/test-booking-service-search.mjs scripts/test-faq-quote-context.mjs scripts/test-lead-form-handlers.mjs; do
+          for test in scripts/test-*-card-identities.mjs scripts/test-category-pagination.mjs scripts/test-locale-directory-query.mjs scripts/test-diy-related-service-card.mjs scripts/test-diy-guide-metadata-alternates.mjs scripts/test-diy-category-metadata-alternates.mjs scripts/test-contact-service-search.mjs scripts/test-booking-service-search.mjs scripts/test-faq-quote-context.mjs scripts/test-sitemap-unique-urls.mjs scripts/test-lead-form-handlers.mjs; do
             node --import tsx "$test" || exit 1
           done
       - name: Verify blog language metadata
