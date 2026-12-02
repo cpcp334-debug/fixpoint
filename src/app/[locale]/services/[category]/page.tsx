@@ -277,6 +277,16 @@ export default async function CategoryPage({
             </ButtonLink>
           </div>
           <ElectricalRfqEmail locale={locale} />
+          <p className="mt-4 max-w-2xl text-sm text-muted">
+            {locale === "ar"
+              ? "هل تجهّز للفحص والتسليم؟ حدّد المناطق والسجلات المتاحة والأعمال المتبقية والجهة المسؤولة عن كل بند قبل طلب تسعير نطاق الإغلاق. "
+              : "Preparing for testing and handover? Identify the areas, available records, outstanding work and responsible parties before requesting a close-out scope quotation. "}
+            <Link href="/blog/electrical-testing-commissioning-readiness" className="font-medium text-accent underline">
+              {locale === "ar"
+                ? "اقرأ دليل جاهزية فحص الكهرباء وملف التسليم"
+                : "Read the electrical testing and handover readiness guide"}
+            </Link>
+          </p>
           <p className="mt-4 text-sm text-muted">
             <a
               href={locale === "ar" ? "/downloads/electrical-rfq-ar.txt" : "/downloads/electrical-rfq-en.txt"}

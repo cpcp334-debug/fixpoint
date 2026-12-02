@@ -76,6 +76,14 @@ export default async function BlogArticlePage({
     quote: "Request an electrical quotation",
   } : null;
 
+  if (locale === "ar" && masterSlug === "electrical-testing-commissioning-readiness") {
+    projectCta = {
+      title: "هل تجهّز حزمة أعمال كهربائية للفحص والتسليم؟",
+      body: "اذكر اسم شركتك ودورك في المشروع وموقعه في دبي أو الشارقة، وحدد المناطق والسجلات المتاحة والأعمال المتبقية ومسؤوليات الأطراف والموعد المستهدف، ليتمكن الفريق من مراجعة نطاق الطلب.",
+      quote: "اطلب عرض سعر للأعمال الكهربائية",
+    };
+  }
+
   if (isBoqGuide) {
     projectCta = locale === "ar" ? {
       title: "هل ترغب في تسعير حزمة أعمال كهربائية؟",
