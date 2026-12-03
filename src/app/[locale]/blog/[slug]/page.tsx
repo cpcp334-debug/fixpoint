@@ -84,6 +84,18 @@ export default async function BlogArticlePage({
     };
   }
 
+  if (masterSlug === "warehouse-electrical-installation-uae") {
+    projectCta = locale === "ar" ? {
+      title: "هل تجهّز طلب عرض سعر لأعمال كهرباء مستودع؟",
+      body: "اذكر اسم شركتك ودورك في المشروع وموقعه في دبي أو الشارقة. حدّد جدول المعدات ومراجعة مخطط الأرفف والمناطق المتاحة للعمل وقيود الدخول ومسؤوليات الأطراف والموعد المستهدف، ليتمكن الفريق من مراجعة نطاق الطلب.",
+      quote: "اطلب عرض سعر لأعمال كهرباء المستودع",
+    } : {
+      title: "Preparing a warehouse electrical package enquiry?",
+      body: "Share your company and project role, Dubai or Sharjah location, equipment schedule, racking-layout revision, available work zones, access restrictions, package responsibilities and target dates so the team can review the scope.",
+      quote: "Request a warehouse electrical quotation",
+    };
+  }
+
   if (isBoqGuide) {
     projectCta = locale === "ar" ? {
       title: "هل ترغب في تسعير حزمة أعمال كهربائية؟",
